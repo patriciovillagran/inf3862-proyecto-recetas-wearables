@@ -1,0 +1,1390 @@
+{
+  "generado": "2026-11-23T00:19:43",
+  "muestra": "todos",
+  "duckdb": "1.4.4",
+  "bronze": {
+    "archivos_mediciones": 1449,
+    "copiados_ahora": 0,
+    "bytes_mediciones": 115499872,
+    "filas_mediciones": 15540132,
+    "relojes": 315,
+    "bytes_catalogo": 178723234
+  },
+  "catalogo": {
+    "recetas": 522517,
+    "ids_distintos": 522517,
+    "sin_categoria": 751,
+    "sobre_3000_kcal": 7622,
+    "kcal_cero": 3111,
+    "todos_nutrientes_cero": 2484
+  },
+  "muestra_info": {
+    "usuarios": 300,
+    "relojes": 315,
+    "fitband": 117,
+    "zonas": 4,
+    "vinculos_solapados": 6
+  },
+  "carga_completa": {
+    "segundos": 48.137654499994824,
+    "tiempos": {
+      "H1 detectar_lote": 0.013029699999606237,
+      "H2 extraer_operacional": 0.11533219998818822,
+      "H3 silver_vinculos": 0.09709809999912977,
+      "H4 silver_mediciones": 34.86485489999177,
+      "H5 silver_sesiones": 0.09660669998265803,
+      "H6 silver_comidas": 0.24639730001217686,
+      "H7 silver_horas": 7.424648899992462,
+      "H8 validar_silver": 1.7760215000016615,
+      "H9 gold_dimensiones": 0.3104182000097353,
+      "H10 gold_hechos": 0.7016302999982145,
+      "H11 validar_gold": 0.14243450001231395,
+      "H12 publicar_gold": 0.003989100019680336,
+      "H13 actualizar_resumen_dia": 0.02484500000718981,
+      "H14 confirmar_marca": 0.02096890000393614
+    },
+    "conteos": {
+      "archivos_lote": 1449,
+      "vinculos": 315,
+      "r8_vinculos_solapados": 6,
+      "mediciones_leidas": 15540132,
+      "fuera_de_muestra": 0,
+      "mediciones_muestra": 15540132,
+      "relojes_lote": 315,
+      "r1_fitband_unificadas": 2024685,
+      "r1_formato_invalido": 0,
+      "reloj_desconocido": 0,
+      "formato_distinto_al_modelo": 0,
+      "r2_repetidas": 345599,
+      "r2_kcal_repetidas": 651723.3700000005,
+      "r2_dias_usuario": 13909,
+      "r3_fc_nula": 357927,
+      "r3_fc_fuera_de_rango": 13,
+      "r4_kcal_anomalas": 25,
+      "r4_kcal_excluidas": 791.28,
+      "r8_fuera_de_vigencia": 0,
+      "r8_kcal_fuera_de_vigencia": 0.0,
+      "mediciones_validas": 15540132,
+      "mediciones_escritas": 15194533,
+      "particiones_reescritas": 60,
+      "h4_lectura_s": 10.058939199981978,
+      "h4_escritura_s": 24.379858100001,
+      "h4_memoria_bytes": 6263873536,
+      "sesiones_extraidas": 4840,
+      "r5_sesiones_repetidas": 48,
+      "r5_kcal_repetidas": 16760.900000002235,
+      "sesiones_sin_vigencia": 0,
+      "sesiones_silver": 4792,
+      "comidas_extraidas": 22106,
+      "r6_copias": 110,
+      "r6_kcal_copias": 108218.99999999999,
+      "comidas_silver_ventana": 21996,
+      "r7_dudosas": 746,
+      "r7_receta_inexistente": 48,
+      "r7_porciones_invalidas": 0,
+      "r7_sobre_3000": 581,
+      "r7_kcal_cero": 117,
+      "comidas_sin_usuario": 0,
+      "gold_dias_recalculados": 17499,
+      "gold_comidas_recalculadas": 21996
+    }
+  },
+  "capas": [
+    {
+      "tabla": "bronze: mediciones crudas (todos los usuarios)",
+      "filas": 15540132,
+      "bytes": 115499872,
+      "MB": 115.5
+    },
+    {
+      "tabla": "silver: mediciones",
+      "filas": 15194533,
+      "bytes": 62855517,
+      "MB": 62.86
+    },
+    {
+      "tabla": "silver: horas por usuario",
+      "filas": 346940,
+      "bytes": 3173434,
+      "MB": 3.17
+    },
+    {
+      "tabla": "silver: sesiones",
+      "filas": 4792,
+      "bytes": 139272,
+      "MB": 0.14
+    },
+    {
+      "tabla": "silver: comidas",
+      "filas": 21996,
+      "bytes": 627553,
+      "MB": 0.63
+    },
+    {
+      "tabla": "silver: recetas",
+      "filas": 522517,
+      "bytes": 9331885,
+      "MB": 9.33
+    },
+    {
+      "tabla": "gold: fact_balance_diario",
+      "filas": 17499,
+      "bytes": 593826,
+      "MB": 0.59
+    },
+    {
+      "tabla": "gold: fact_comida",
+      "filas": 21996,
+      "bytes": 365487,
+      "MB": 0.37
+    },
+    {
+      "tabla": "gold: dim_usuario",
+      "filas": 615,
+      "bytes": 8735,
+      "MB": 0.01
+    },
+    {
+      "tabla": "gold: dim_receta",
+      "filas": 522518,
+      "bytes": 9332014,
+      "MB": 9.33
+    }
+  ],
+  "particiones_silver": 60,
+  "reglas": [
+    {
+      "Regla": "R1",
+      "Problema": "Unificar formatos de reloj",
+      "Acción": "Corregir",
+      "Registros": 2024685,
+      "Efecto en el resultado": "2.024.685 filas de FitBand 2 llevadas al esquema común; 0 ilegibles a cuarentena"
+    },
+    {
+      "Regla": "R2",
+      "Problema": "Mediciones repetidas",
+      "Acción": "Descartar",
+      "Registros": 345599,
+      "Efecto en el resultado": "Evita sumar 651.723 kcal dos veces (2,3 % del gasto medido) en 13.909 días-usuario"
+    },
+    {
+      "Regla": "R3",
+      "Problema": "Frecuencia cardíaca nula o fuera de rango",
+      "Acción": "Marcar",
+      "Registros": 349944,
+      "Efecto en el resultado": "349.931 nulas (2,3 %) y 13 fuera de rango; solo cambian fc_promedio, las kcal se conservan"
+    },
+    {
+      "Regla": "R4",
+      "Problema": "Kcal por minuto imposibles",
+      "Acción": "Marcar y excluir",
+      "Registros": 23,
+      "Efecto en el resultado": "23 fuera de sesión restan 746 kcal en 21 días (máximo 131 kcal en una lectura)"
+    },
+    {
+      "Regla": "R5",
+      "Problema": "Sesiones repetidas",
+      "Acción": "Descartar",
+      "Registros": 48,
+      "Efecto en el resultado": "Evita sumar 16.761 kcal de sesiones dos veces"
+    },
+    {
+      "Regla": "R6",
+      "Problema": "Comidas copiadas",
+      "Acción": "Descartar",
+      "Registros": 110,
+      "Efecto en el resultado": "Evita sumar 108.219 kcal de consumo dos veces"
+    },
+    {
+      "Regla": "R7",
+      "Problema": "Comidas dudosas",
+      "Acción": "Marcar",
+      "Registros": 746,
+      "Efecto en el resultado": "48 sin receta, 581 sobre 3.000 kcal y 117 con 0 kcal; 648 días con 15 o más horas quedan incompletos (101 solo por recetas en 0 kcal)"
+    },
+    {
+      "Regla": "R8",
+      "Problema": "Vínculos solapados",
+      "Acción": "Corregir vigencia",
+      "Registros": 6,
+      "Efecto en el resultado": "0 mediciones del reloj anterior (0 kcal) a cuarentena: no se cuentan dos relojes a la vez"
+    }
+  ],
+  "efecto_r3": {
+    "fc_nula": 349931,
+    "fc_fuera_de_rango": 13,
+    "filas_silver": 15194533
+  },
+  "efecto_r4": {
+    "fuera_de_sesion": 23,
+    "kcal_fuera_de_sesion": 746.38,
+    "dias": 21,
+    "max_kcal": 131.43,
+    "total": 23
+  },
+  "efecto_r7": {
+    "dias": 648,
+    "dias_solo_kcal_cero": 101,
+    "dias_con_kcal_cero": 104,
+    "dias_sobre_3000": 509,
+    "dias_receta_inexistente": 40
+  },
+  "resumen_gold": {
+    "dias_usuario": 17499.0,
+    "dias_completos": 10747.0,
+    "dias_sin_mediciones": 1169.0,
+    "balance_mediano": -536.512,
+    "balance_p10": -1601.54,
+    "balance_p90": 2319.1319999999987,
+    "balance_medio": 19.99800744393775,
+    "tasa_reposo_mediana": 65.07900000000001,
+    "dias_con_tasa_respaldo": 3.0,
+    "dias_con_horas_imputadas": 10828.0,
+    "proporcion_gasto_imputado": 0.09382743458095429
+  },
+  "a1": [
+    {
+      "fecha": "2008-01-15",
+      "kcal_consumidas": 3335.4,
+      "kcal_gastadas": 1561.7500000000005,
+      "balance_kcal": 1773.6499999999996,
+      "dia_completo": true,
+      "balance_7d": 830.6693333333329
+    },
+    {
+      "fecha": "2008-01-16",
+      "kcal_consumidas": 3816.4,
+      "kcal_gastadas": 1500.4400000000003,
+      "balance_kcal": 2315.96,
+      "dia_completo": true,
+      "balance_7d": 1042.853714285714
+    },
+    {
+      "fecha": "2008-01-17",
+      "kcal_consumidas": 17372.1,
+      "kcal_gastadas": 1566.2080000000005,
+      "balance_kcal": 15805.891999999998,
+      "dia_completo": true,
+      "balance_7d": 3379.5968571428566
+    },
+    {
+      "fecha": "2008-01-18",
+      "kcal_consumidas": 2861.4,
+      "kcal_gastadas": 1494.5000000000005,
+      "balance_kcal": 1366.8999999999996,
+      "dia_completo": true,
+      "balance_7d": 3046.6725714285712
+    },
+    {
+      "fecha": "2008-01-19",
+      "kcal_consumidas": 1575.4,
+      "kcal_gastadas": 1512.0890000000004,
+      "balance_kcal": 63.310999999999694,
+      "dia_completo": true,
+      "balance_7d": 3056.565285714286
+    },
+    {
+      "fecha": "2008-01-20",
+      "kcal_consumidas": 2981.6,
+      "kcal_gastadas": 1503.5090000000002,
+      "balance_kcal": 1478.0909999999997,
+      "dia_completo": true,
+      "balance_7d": 3379.569428571428
+    },
+    {
+      "fecha": "2008-01-21",
+      "kcal_consumidas": 1612.9999999999998,
+      "kcal_gastadas": 1538.1240000000005,
+      "balance_kcal": 74.8759999999993,
+      "dia_completo": true,
+      "balance_7d": 3268.3828571428567
+    },
+    {
+      "fecha": "2008-01-22",
+      "kcal_consumidas": 1733.6999999999998,
+      "kcal_gastadas": 1507.9980000000003,
+      "balance_kcal": 225.70199999999954,
+      "dia_completo": true,
+      "balance_7d": 3047.2474285714293
+    },
+    {
+      "fecha": "2008-01-23",
+      "kcal_consumidas": 44.4,
+      "kcal_gastadas": 1484.1800000000003,
+      "balance_kcal": -1439.7800000000002,
+      "dia_completo": true,
+      "balance_7d": 2510.7131428571424
+    },
+    {
+      "fecha": "2008-01-24",
+      "kcal_consumidas": 7728.700000000001,
+      "kcal_gastadas": 1500.1840000000002,
+      "balance_kcal": 6228.5160000000005,
+      "dia_completo": false,
+      "balance_7d": 294.8499999999995
+    },
+    {
+      "fecha": "2008-01-25",
+      "kcal_consumidas": 5126.0,
+      "kcal_gastadas": 1518.7840000000008,
+      "balance_kcal": 3607.2159999999994,
+      "dia_completo": true,
+      "balance_7d": 668.2359999999995
+    },
+    {
+      "fecha": "2008-01-26",
+      "kcal_consumidas": 2773.8,
+      "kcal_gastadas": 1595.324,
+      "balance_kcal": 1178.476,
+      "dia_completo": true,
+      "balance_7d": 854.096833333333
+    },
+    {
+      "fecha": "2008-01-27",
+      "kcal_consumidas": 916.8,
+      "kcal_gastadas": 1492.2000000000005,
+      "balance_kcal": -575.4000000000005,
+      "dia_completo": false,
+      "balance_7d": 729.2979999999997
+    },
+    {
+      "fecha": "2008-01-28",
+      "kcal_consumidas": 2663.0,
+      "kcal_gastadas": 1453.8200000000006,
+      "balance_kcal": 1209.1799999999994,
+      "dia_completo": true,
+      "balance_7d": 956.1587999999996
+    },
+    {
+      "fecha": "2008-01-29",
+      "kcal_consumidas": 3993.8,
+      "kcal_gastadas": 1455.6800000000007,
+      "balance_kcal": 2538.1199999999994,
+      "dia_completo": true,
+      "balance_7d": 1418.6423999999995
+    },
+    {
+      "fecha": "2008-01-30",
+      "kcal_consumidas": 231.0,
+      "kcal_gastadas": 1566.1490000000003,
+      "balance_kcal": -1335.1490000000003,
+      "dia_completo": true,
+      "balance_7d": 1439.5685999999996
+    },
+    {
+      "fecha": "2008-01-31",
+      "kcal_consumidas": 23.8,
+      "kcal_gastadas": 1566.3620000000008,
+      "balance_kcal": -1542.5620000000008,
+      "dia_completo": true,
+      "balance_7d": 942.5468333333329
+    },
+    {
+      "fecha": "2008-02-01",
+      "kcal_consumidas": 838.5,
+      "kcal_gastadas": 1771.6449999999995,
+      "balance_kcal": -933.1449999999995,
+      "dia_completo": true,
+      "balance_7d": 185.8199999999997
+    },
+    {
+      "fecha": "2008-02-02",
+      "kcal_consumidas": 1240.6999999999998,
+      "kcal_gastadas": NaN,
+      "balance_kcal": NaN,
+      "dia_completo": false,
+      "balance_7d": -12.711200000000371
+    },
+    {
+      "fecha": "2008-02-03",
+      "kcal_consumidas": 1271.4,
+      "kcal_gastadas": 1531.6900000000005,
+      "balance_kcal": -260.2900000000004,
+      "dia_completo": true,
+      "balance_7d": -53.97433333333371
+    },
+    {
+      "fecha": "2008-02-04",
+      "kcal_consumidas": 3791.7,
+      "kcal_gastadas": 1495.4780000000005,
+      "balance_kcal": 2296.2219999999993,
+      "dia_completo": true,
+      "balance_7d": 127.19933333333294
+    },
+    {
+      "fecha": "2008-02-05",
+      "kcal_consumidas": 925.9,
+      "kcal_gastadas": 1485.2600000000004,
+      "balance_kcal": -559.3600000000005,
+      "dia_completo": true,
+      "balance_7d": -389.0473333333337
+    },
+    {
+      "fecha": "2008-02-06",
+      "kcal_consumidas": 2539.5,
+      "kcal_gastadas": 1494.4400000000005,
+      "balance_kcal": 1045.0599999999995,
+      "dia_completo": true,
+      "balance_7d": 7.654166666666261
+    },
+    {
+      "fecha": "2008-02-07",
+      "kcal_consumidas": 5517.0,
+      "kcal_gastadas": 1542.5,
+      "balance_kcal": 3974.5,
+      "dia_completo": true,
+      "balance_7d": 927.1644999999997
+    },
+    {
+      "fecha": "2008-02-08",
+      "kcal_consumidas": 1287.4,
+      "kcal_gastadas": 1735.4340000000007,
+      "balance_kcal": -448.03400000000056,
+      "dia_completo": true,
+      "balance_7d": 1008.0163333333329
+    },
+    {
+      "fecha": "2008-02-09",
+      "kcal_consumidas": 3074.3,
+      "kcal_gastadas": 1447.5400000000004,
+      "balance_kcal": 1626.7599999999998,
+      "dia_completo": true,
+      "balance_7d": 1096.4082857142853
+    },
+    {
+      "fecha": "2008-02-10",
+      "kcal_consumidas": 3368.7999999999997,
+      "kcal_gastadas": 1476.5800000000004,
+      "balance_kcal": 1892.2199999999993,
+      "dia_completo": true,
+      "balance_7d": 1403.9097142857138
+    },
+    {
+      "fecha": "2008-02-11",
+      "kcal_consumidas": 1448.6,
+      "kcal_gastadas": 1532.4200000000003,
+      "balance_kcal": -83.82000000000039,
+      "dia_completo": true,
+      "balance_7d": 1063.9037142857137
+    },
+    {
+      "fecha": "2008-02-12",
+      "kcal_consumidas": 2728.7999999999997,
+      "kcal_gastadas": 1637.7259999999999,
+      "balance_kcal": 1091.0739999999998,
+      "dia_completo": true,
+      "balance_7d": 1299.6799999999996
+    },
+    {
+      "fecha": "2008-02-13",
+      "kcal_consumidas": 1361.2,
+      "kcal_gastadas": 1585.9360000000001,
+      "balance_kcal": -224.7360000000001,
+      "dia_completo": true,
+      "balance_7d": 1118.280571428571
+    }
+  ],
+  "a2": [
+    {
+      "intensidad": "sin actividad",
+      "dias": 7619,
+      "consumo": 1856.3615435096476,
+      "gasto": 1770.3727343483388,
+      "balance": 85.98880916130726
+    },
+    {
+      "intensidad": "moderada",
+      "dias": 1720,
+      "consumo": 1932.4069767441872,
+      "gasto": 2014.7414453488368,
+      "balance": -82.33446860465125
+    },
+    {
+      "intensidad": "alta",
+      "dias": 1408,
+      "consumo": 2113.0377840909073,
+      "gasto": 2325.1222052556836,
+      "balance": -212.0844211647728
+    }
+  ],
+  "a3": [
+    {
+      "categoria": "One Dish Meal",
+      "comidas": 40,
+      "proteina_por_porcion": 32.8525
+    },
+    {
+      "categoria": "Dessert",
+      "comidas": 39,
+      "proteina_por_porcion": 5.815384615384615
+    },
+    {
+      "categoria": "Lunch/Snacks",
+      "comidas": 30,
+      "proteina_por_porcion": 25.283333333333342
+    },
+    {
+      "categoria": "Chicken",
+      "comidas": 22,
+      "proteina_por_porcion": 37.477272727272734
+    },
+    {
+      "categoria": "Vegetable",
+      "comidas": 19,
+      "proteina_por_porcion": 12.147368421052633
+    },
+    {
+      "categoria": "Chicken Breast",
+      "comidas": 18,
+      "proteina_por_porcion": 44.155555555555566
+    },
+    {
+      "categoria": "Pork",
+      "comidas": 16,
+      "proteina_por_porcion": 36.44375
+    },
+    {
+      "categoria": "Beverages",
+      "comidas": 15,
+      "proteina_por_porcion": 2.5266666666666664
+    },
+    {
+      "categoria": "Breads",
+      "comidas": 15,
+      "proteina_por_porcion": 19.406666666666663
+    },
+    {
+      "categoria": "Cheese",
+      "comidas": 14,
+      "proteina_por_porcion": 27.900000000000002
+    }
+  ],
+  "a3_total": {
+    "comidas": 490,
+    "categorias": 88
+  },
+  "medicion": [
+    {
+      "variante": "CSV",
+      "archivos_leidos": 1,
+      "MB_en_disco": 2126.567085,
+      "MB_leidos": 2126.567085,
+      "ms_mediana": 2576.5218999877106,
+      "ms_min": 2567.496699979529,
+      "ms_max": 2696.9735999882687
+    },
+    {
+      "variante": "Parquet, un archivo",
+      "archivos_leidos": 1,
+      "MB_en_disco": 63.856936,
+      "MB_leidos": 15.380211,
+      "ms_mediana": 84.06389999436215,
+      "ms_min": 71.33179999073036,
+      "ms_max": 96.73200000543147
+    },
+    {
+      "variante": "Parquet particionado, sin filtro de partición",
+      "archivos_leidos": 60,
+      "MB_en_disco": 62.855517,
+      "MB_leidos": 21.031831,
+      "ms_mediana": 144.56869999412447,
+      "ms_min": 118.86159999994561,
+      "ms_max": 151.75810002256185
+    },
+    {
+      "variante": "Parquet particionado, con filtro de partición",
+      "archivos_leidos": 36,
+      "MB_en_disco": 62.855517,
+      "MB_leidos": 15.294164,
+      "ms_mediana": 87.50659998622723,
+      "ms_min": 82.61250000214204,
+      "ms_max": 92.0771999808494
+    }
+  ],
+  "formatos": [
+    {
+      "formato": "CSV",
+      "bytes": 2126567085,
+      "MB": 2126.6,
+      "bytes_por_fila": 139.96,
+      "veces_parquet_zstd": 33.3
+    },
+    {
+      "formato": "Parquet sin comprimir",
+      "bytes": 141770651,
+      "MB": 141.8,
+      "bytes_por_fila": 9.33,
+      "veces_parquet_zstd": 2.2
+    },
+    {
+      "formato": "Parquet snappy",
+      "bytes": 113892960,
+      "MB": 113.9,
+      "bytes_por_fila": 7.5,
+      "veces_parquet_zstd": 1.8
+    },
+    {
+      "formato": "Parquet zstd, un archivo",
+      "bytes": 63856936,
+      "MB": 63.9,
+      "bytes_por_fila": 4.2,
+      "veces_parquet_zstd": 1.0
+    },
+    {
+      "formato": "Parquet zstd, 60 particiones (silver)",
+      "bytes": 62855517,
+      "MB": 62.9,
+      "bytes_por_fila": 4.14,
+      "veces_parquet_zstd": 1.0
+    }
+  ],
+  "por_columna": [
+    {
+      "columna": "calorias",
+      "bytes_comprimidos": 14318352.0,
+      "bytes_sin_comprimir": 19211197.0,
+      "bytes_por_fila": 0.94
+    },
+    {
+      "columna": "frecuencia_cardiaca",
+      "bytes_comprimidos": 12037330.0,
+      "bytes_sin_comprimir": 16759837.0,
+      "bytes_por_fila": 0.79
+    },
+    {
+      "columna": "ts_medicion",
+      "bytes_comprimidos": 10335989.0,
+      "bytes_sin_comprimir": 38494044.0,
+      "bytes_por_fila": 0.68
+    },
+    {
+      "columna": "ts_local",
+      "bytes_comprimidos": 9695064.0,
+      "bytes_sin_comprimir": 37594499.0,
+      "bytes_por_fila": 0.64
+    },
+    {
+      "columna": "pasos",
+      "bytes_comprimidos": 9411266.0,
+      "bytes_sin_comprimir": 14588868.0,
+      "bytes_por_fila": 0.62
+    },
+    {
+      "columna": "ts_recepcion",
+      "bytes_comprimidos": 1453802.0,
+      "bytes_sin_comprimir": 3664818.0,
+      "bytes_por_fila": 0.1
+    },
+    {
+      "columna": "fc_valida",
+      "bytes_comprimidos": 470618.0,
+      "bytes_sin_comprimir": 1903037.0,
+      "bytes_por_fila": 0.03
+    },
+    {
+      "columna": "lote",
+      "bytes_comprimidos": 335303.0,
+      "bytes_sin_comprimir": 750277.0,
+      "bytes_por_fila": 0.02
+    },
+    {
+      "columna": "hora_local",
+      "bytes_comprimidos": 250533.0,
+      "bytes_sin_comprimir": 1224953.0,
+      "bytes_por_fila": 0.02
+    },
+    {
+      "columna": "author_id",
+      "bytes_comprimidos": 113959.0,
+      "bytes_sin_comprimir": 120856.0,
+      "bytes_por_fila": 0.01
+    },
+    {
+      "columna": "device_id",
+      "bytes_comprimidos": 93051.0,
+      "bytes_sin_comprimir": 219574.0,
+      "bytes_por_fila": 0.01
+    },
+    {
+      "columna": "modelo",
+      "bytes_comprimidos": 33709.0,
+      "bytes_sin_comprimir": 32936.0,
+      "bytes_por_fila": 0.0
+    },
+    {
+      "columna": "fecha_local",
+      "bytes_comprimidos": 8772.0,
+      "bytes_sin_comprimir": 6540.0,
+      "bytes_por_fila": 0.0
+    },
+    {
+      "columna": "kcal_anomala",
+      "bytes_comprimidos": 5961.0,
+      "bytes_sin_comprimir": 1902913.0,
+      "bytes_por_fila": 0.0
+    }
+  ],
+  "pruebas": {
+    "corridas_incrementales": 23,
+    "registro": [
+      {
+        "corte": "2008-02-07 00:00:00",
+        "nota": "",
+        "segundos": 117.06830569999875,
+        "archivos": 1267,
+        "mediciones_validas": 13529964,
+        "repetidas_descartadas": 300694,
+        "particiones_reescritas": 53,
+        "ventana_gold": "1900-01-01 a 2008-02-07",
+        "dias_recalculados": 15414
+      },
+      {
+        "corte": "2008-02-08 00:00:00",
+        "nota": "",
+        "segundos": 5.338145099987742,
+        "archivos": 24,
+        "mediciones_validas": 275853,
+        "repetidas_descartadas": 8154,
+        "particiones_reescritas": 4,
+        "ventana_gold": "2008-02-02 a 2008-02-08",
+        "dias_recalculados": 1754
+      },
+      {
+        "corte": "2008-02-09 00:00:00",
+        "nota": "",
+        "segundos": 6.393785699998261,
+        "archivos": 24,
+        "mediciones_validas": 268064,
+        "repetidas_descartadas": 5737,
+        "particiones_reescritas": 5,
+        "ventana_gold": "2008-02-03 a 2008-02-09",
+        "dias_recalculados": 1755
+      },
+      {
+        "corte": "2008-02-10 00:00:00",
+        "nota": "repetida tras la falla",
+        "segundos": 6.172905499988701,
+        "archivos": 24,
+        "mediciones_validas": 272412,
+        "repetidas_descartadas": 272412,
+        "particiones_reescritas": 4,
+        "ventana_gold": "2008-02-04 a 2008-02-10",
+        "dias_recalculados": 1769
+      },
+      {
+        "corte": "2008-02-11 00:00:00",
+        "nota": "",
+        "segundos": 6.246868999995058,
+        "archivos": 24,
+        "mediciones_validas": 267428,
+        "repetidas_descartadas": 5441,
+        "particiones_reescritas": 5,
+        "ventana_gold": "2008-02-05 a 2008-02-11",
+        "dias_recalculados": 1760
+      },
+      {
+        "corte": "2008-02-12 00:00:00",
+        "nota": "",
+        "segundos": 5.804948199976934,
+        "archivos": 24,
+        "mediciones_validas": 277208,
+        "repetidas_descartadas": 7213,
+        "particiones_reescritas": 4,
+        "ventana_gold": "2008-02-06 a 2008-02-12",
+        "dias_recalculados": 1766
+      },
+      {
+        "corte": "2008-02-13 00:00:00",
+        "nota": "",
+        "segundos": 5.639024999982212,
+        "archivos": 24,
+        "mediciones_validas": 279530,
+        "repetidas_descartadas": 6722,
+        "particiones_reescritas": 4,
+        "ventana_gold": "2008-02-07 a 2008-02-13",
+        "dias_recalculados": 1765
+      },
+      {
+        "corte": "2008-02-14 00:00:00",
+        "nota": "",
+        "segundos": 6.036705400008941,
+        "archivos": 24,
+        "mediciones_validas": 270824,
+        "repetidas_descartadas": 5062,
+        "particiones_reescritas": 5,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1764
+      },
+      {
+        "corte": "2008-02-14 01:00:00",
+        "nota": "",
+        "segundos": 3.834194600000046,
+        "archivos": 1,
+        "mediciones_validas": 11408,
+        "repetidas_descartadas": 31,
+        "particiones_reescritas": 3,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1768
+      },
+      {
+        "corte": "2008-02-14 02:00:00",
+        "nota": "",
+        "segundos": 3.207442799990531,
+        "archivos": 1,
+        "mediciones_validas": 15411,
+        "repetidas_descartadas": 517,
+        "particiones_reescritas": 2,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1770
+      },
+      {
+        "corte": "2008-02-14 03:00:00",
+        "nota": "",
+        "segundos": 2.790707099979045,
+        "archivos": 1,
+        "mediciones_validas": 9537,
+        "repetidas_descartadas": 184,
+        "particiones_reescritas": 2,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1771
+      },
+      {
+        "corte": "2008-02-14 04:00:00",
+        "nota": "",
+        "segundos": 3.6884845000167843,
+        "archivos": 1,
+        "mediciones_validas": 9396,
+        "repetidas_descartadas": 138,
+        "particiones_reescritas": 2,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1772
+      },
+      {
+        "corte": "2008-02-14 05:00:00",
+        "nota": "",
+        "segundos": 2.8566449000209104,
+        "archivos": 1,
+        "mediciones_validas": 10441,
+        "repetidas_descartadas": 319,
+        "particiones_reescritas": 2,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1772
+      },
+      {
+        "corte": "2008-02-14 06:00:00",
+        "nota": "",
+        "segundos": 2.2441954000096302,
+        "archivos": 1,
+        "mediciones_validas": 7045,
+        "repetidas_descartadas": 29,
+        "particiones_reescritas": 1,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1773
+      },
+      {
+        "corte": "2008-02-14 07:00:00",
+        "nota": "",
+        "segundos": 2.8671558999922127,
+        "archivos": 1,
+        "mediciones_validas": 5566,
+        "repetidas_descartadas": 20,
+        "particiones_reescritas": 2,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1774
+      },
+      {
+        "corte": "2008-02-14 08:00:00",
+        "nota": "",
+        "segundos": 2.2185155999904964,
+        "archivos": 1,
+        "mediciones_validas": 3881,
+        "repetidas_descartadas": 18,
+        "particiones_reescritas": 1,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1774
+      },
+      {
+        "corte": "2008-02-14 09:00:00",
+        "nota": "",
+        "segundos": 2.887661599990679,
+        "archivos": 1,
+        "mediciones_validas": 8409,
+        "repetidas_descartadas": 24,
+        "particiones_reescritas": 2,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1774
+      },
+      {
+        "corte": "2008-02-14 10:00:00",
+        "nota": "",
+        "segundos": 2.9770865000027698,
+        "archivos": 1,
+        "mediciones_validas": 9252,
+        "repetidas_descartadas": 96,
+        "particiones_reescritas": 2,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1774
+      },
+      {
+        "corte": "2008-02-14 11:00:00",
+        "nota": "",
+        "segundos": 2.259410700004082,
+        "archivos": 1,
+        "mediciones_validas": 4173,
+        "repetidas_descartadas": 8,
+        "particiones_reescritas": 1,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1774
+      },
+      {
+        "corte": "2008-02-14 12:00:00",
+        "nota": "",
+        "segundos": 3.605911599996034,
+        "archivos": 1,
+        "mediciones_validas": 2874,
+        "repetidas_descartadas": 5,
+        "particiones_reescritas": 3,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1776
+      },
+      {
+        "corte": "2008-02-14 13:00:00",
+        "nota": "",
+        "segundos": 3.5790831000194885,
+        "archivos": 1,
+        "mediciones_validas": 1103,
+        "repetidas_descartadas": 4,
+        "particiones_reescritas": 2,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1777
+      },
+      {
+        "corte": "2008-02-14 14:00:00",
+        "nota": "",
+        "segundos": 2.3624655999883544,
+        "archivos": 1,
+        "mediciones_validas": 353,
+        "repetidas_descartadas": 1,
+        "particiones_reescritas": 1,
+        "ventana_gold": "2008-02-08 a 2008-02-14",
+        "dias_recalculados": 1777
+      },
+      {
+        "corte": "2008-02-14 14:00:00",
+        "nota": "mismo corte, con el lote sintético",
+        "segundos": 2.950930099992547,
+        "archivos": 1,
+        "mediciones_validas": 31,
+        "repetidas_descartadas": 0,
+        "particiones_reescritas": 2,
+        "ventana_gold": "2008-02-07 a 2008-02-14",
+        "dias_recalculados": 2075
+      }
+    ],
+    "falla": {
+      "corte": "2008-02-10T00:00:00",
+      "error": "falla simulada en H11",
+      "puntero_sin_cambios": true,
+      "marca_sin_cambios": true
+    },
+    "repeticion": {
+      "fact_balance_diario": [
+        0,
+        0,
+        0
+      ],
+      "fact_comida": [
+        0,
+        0,
+        0
+      ]
+    },
+    "sintetico_por_fecha": [
+      {
+        "fecha_local": "2008-02-07",
+        "mediciones": 29,
+        "kcal": 219.56
+      },
+      {
+        "fecha_local": "2008-02-08",
+        "mediciones": 2,
+        "kcal": 12.88
+      }
+    ],
+    "igualdad": [
+      {
+        "tabla": "silver.mediciones",
+        "filas": 15194564,
+        "solo_en_completa": 0,
+        "solo_en_incremental": 0,
+        "valores_distintos": 0
+      },
+      {
+        "tabla": "silver.horas",
+        "filas": 346940,
+        "solo_en_completa": 0,
+        "solo_en_incremental": 0,
+        "valores_distintos": 0
+      },
+      {
+        "tabla": "silver.sesiones",
+        "filas": 4792,
+        "solo_en_completa": 0,
+        "solo_en_incremental": 0,
+        "valores_distintos": 0
+      },
+      {
+        "tabla": "silver.comidas",
+        "filas": 21996,
+        "solo_en_completa": 0,
+        "solo_en_incremental": 0,
+        "valores_distintos": 0
+      },
+      {
+        "tabla": "gold.dim_usuario",
+        "filas": 615,
+        "solo_en_completa": 0,
+        "solo_en_incremental": 0,
+        "valores_distintos": 0
+      },
+      {
+        "tabla": "gold.fact_balance_diario",
+        "filas": 17499,
+        "solo_en_completa": 0,
+        "solo_en_incremental": 0,
+        "valores_distintos": 0
+      },
+      {
+        "tabla": "gold.fact_comida",
+        "filas": 21996,
+        "solo_en_completa": 0,
+        "solo_en_incremental": 0,
+        "valores_distintos": 0
+      }
+    ],
+    "lote_sintetico": 31,
+    "primera_sintetica": "2008-02-08T01:39:22",
+    "fuera_de_ventana_fija": [
+      {
+        "fecha": "2008-02-07",
+        "gasto_antes": 2462.52,
+        "gasto_despues": 2682.08,
+        "diferencia": 219.55999999999995,
+        "horas_imputadas": 0.0,
+        "fuera_de_ventana_minima": true
+      }
+    ],
+    "cambios_sintetico": [
+      {
+        "fecha": "2008-02-07",
+        "gasto_antes": 2462.52,
+        "gasto_despues": 2682.08,
+        "diferencia": 219.55999999999995,
+        "horas_imputadas": 0.0,
+        "fuera_de_ventana_minima": true
+      },
+      {
+        "fecha": "2008-02-08",
+        "gasto_antes": 2590.52,
+        "gasto_despues": 2603.4,
+        "diferencia": 12.88000000000011,
+        "horas_imputadas": 0.0,
+        "fuera_de_ventana_minima": false
+      },
+      {
+        "fecha": "2008-02-09",
+        "gasto_antes": 2503.5199999999995,
+        "gasto_despues": 2503.6,
+        "diferencia": 0.08000000000038199,
+        "horas_imputadas": 1.0,
+        "fuera_de_ventana_minima": false
+      },
+      {
+        "fecha": "2008-02-10",
+        "gasto_antes": 2477.24,
+        "gasto_despues": 2477.3199999999997,
+        "diferencia": 0.07999999999992724,
+        "horas_imputadas": 1.0,
+        "fuera_de_ventana_minima": false
+      },
+      {
+        "fecha": "2008-02-12",
+        "gasto_antes": 2608.84,
+        "gasto_despues": 2610.0,
+        "diferencia": 1.1599999999998545,
+        "horas_imputadas": 1.0,
+        "fuera_de_ventana_minima": false
+      },
+      {
+        "fecha": "2008-02-13",
+        "gasto_antes": 2679.500000000001,
+        "gasto_despues": 2680.020000000001,
+        "diferencia": 0.5199999999999818,
+        "horas_imputadas": 1.0,
+        "fuera_de_ventana_minima": false
+      }
+    ],
+    "segundos_completa": 160.2046432000061
+  },
+  "equipo": {
+    "hilos": 12,
+    "memoria_GiB": 31.7
+  },
+  "escala": {
+    "universo": {
+      "autores_recetas": 57178,
+      "autores_resenas": 271907,
+      "usuarios": 299892
+    },
+    "coeficientes": {
+      "usuarios_muestra": 300,
+      "dias_periodo": 60.375,
+      "dias_usuario_con_reloj": 17115.68181712963,
+      "filas_por_usuario_dia": 887.755051907607,
+      "factor_crudo": 1.0227449570184224,
+      "bytes_bronze_por_fila_cruda": 7.432361063599717,
+      "bytes_silver_por_fila": 4.136719239742347,
+      "bytes_gold_por_usuario_dia": 54.821018343905365,
+      "factor_pico_horario": 1.774996112088473,
+      "fechas_por_archivo": 2.372670807453416,
+      "reescritas_por_archivo_y_usuario": 1445.6213940648722,
+      "reescritas_p95_por_archivo_y_usuario": 2552.129333333333,
+      "filas_horas_tocadas_por_archivo_y_usuario": 48.94605014952841,
+      "filas_horas_tocadas_p95_por_archivo_y_usuario": 65.422,
+      "v_ingesta_filas_s": 1544907.637977158,
+      "v_reescritura_muestra_filas_s": 623241.2402761022,
+      "v_reescritura_filas_s": 315555.27752405516,
+      "v_horas_filas_s": 2046498.5219725913,
+      "v_dedup_lectura_filas_s": 525888.7481721191,
+      "gold_s_por_usuario": 0.00014753407070523767,
+      "memoria_bytes_por_fila": 137.756769564883,
+      "corrida_horaria_muestra_mediana_s": 2.887661599990679
+    },
+    "compactacion_min_dia_foodcom": 14.381317729919408,
+    "memoria_limite_duckdb": "25.0 GiB",
+    "escenarios": [
+      {
+        "escenario": "Hoy (300 usuarios)",
+        "usuarios": 300,
+        "anios": 1,
+        "filas_por_dia": 266326.51557228214,
+        "filas_acumuladas": 97209178.18388298,
+        "bronze_bytes": 738926799.3602486,
+        "silver_bytes": 402127077.67281073,
+        "gold_bytes": 6002901.508657637
+      },
+      {
+        "escenario": "Hoy (300 usuarios)",
+        "usuarios": 300,
+        "anios": 3,
+        "filas_por_dia": 266326.51557228214,
+        "filas_acumuladas": 291627534.5516489,
+        "bronze_bytes": 2216780398.0807457,
+        "silver_bytes": 1206381233.0184321,
+        "gold_bytes": 18008704.525972914
+      },
+      {
+        "escenario": "Food.com",
+        "usuarios": 299892,
+        "anios": 1,
+        "filas_por_dia": 266230638.0266761,
+        "filas_acumuladas": 97174182879.73677,
+        "bronze_bytes": 738660785712.4789,
+        "silver_bytes": 401982311924.8485,
+        "gold_bytes": 6000740464.114521
+      },
+      {
+        "escenario": "Food.com",
+        "usuarios": 299892,
+        "anios": 3,
+        "filas_por_dia": 266230638.0266761,
+        "filas_acumuladas": 291522548639.2103,
+        "bronze_bytes": 2215982357137.4365,
+        "silver_bytes": 1205946935774.5457,
+        "gold_bytes": 18002221392.343563
+      },
+      {
+        "escenario": "Food.com x100",
+        "usuarios": 29989200,
+        "anios": 1,
+        "filas_por_dia": 26623063802.66761,
+        "filas_acumuladas": 9717418287973.678,
+        "bronze_bytes": 73866078571247.89,
+        "silver_bytes": 40198231192484.85,
+        "gold_bytes": 600074046411.452
+      },
+      {
+        "escenario": "Food.com x100",
+        "usuarios": 29989200,
+        "anios": 3,
+        "filas_por_dia": 26623063802.66761,
+        "filas_acumuladas": 29152254863921.03,
+        "bronze_bytes": 221598235713743.66,
+        "silver_bytes": 120594693577454.55,
+        "gold_bytes": 1800222139234.3562
+      }
+    ],
+    "corrida_horaria": [
+      {
+        "escenario": "Hoy (300 usuarios)",
+        "modo": "reescribir",
+        "lectura_min": 0.0002173272314738827,
+        "escritura_min": 0.03496001128528077,
+        "recalculo_horas_min": 0.005390581006986246,
+        "gold_min": 0.0007376703535261884,
+        "total_min": 0.04130558987726708,
+        "total_min_hora_media": 0.0330929434902646
+      },
+      {
+        "escenario": "Hoy (300 usuarios)",
+        "modo": "agregar",
+        "lectura_min": 0.0002173272314738827,
+        "escritura_min": 0.0010639990003616293,
+        "recalculo_horas_min": 0.0006220136885167573,
+        "gold_min": 0.0007376703535261884,
+        "total_min": 0.0026410102738784577,
+        "total_min_hora_media": 0.0019249109317462708
+      },
+      {
+        "escenario": "Food.com",
+        "modo": "reescribir",
+        "lectura_min": 0.21724899367055203,
+        "escritura_min": 77.59079236895036,
+        "recalculo_horas_min": 11.963939263291287,
+        "gold_min": 0.737404792198919,
+        "total_min": 90.50938541811112,
+        "total_min_hora_media": 82.29969558380796
+      },
+      {
+        "escenario": "Food.com",
+        "modo": "agregar",
+        "lectura_min": 0.21724899367055203,
+        "escritura_min": 1.0636159607214988,
+        "recalculo_horas_min": 0.6217897635888914,
+        "gold_min": 0.737404792198919,
+        "total_min": 2.640059510179861,
+        "total_min_hora_media": 1.924217963810842
+      },
+      {
+        "escenario": "Food.com x100",
+        "modo": "reescribir",
+        "lectura_min": 21.724899367055208,
+        "escritura_min": 8436.893849965194,
+        "recalculo_horas_min": 1300.908039601515,
+        "gold_min": 73.7404792198919,
+        "total_min": 9833.267268153657,
+        "total_min_hora_media": 9012.298284723338
+      },
+      {
+        "escenario": "Food.com x100",
+        "modo": "agregar",
+        "lectura_min": 21.724899367055208,
+        "escritura_min": 106.3615960721499,
+        "recalculo_horas_min": 62.17897635888914,
+        "gold_min": 73.7404792198919,
+        "total_min": 264.0059510179861,
+        "total_min_hora_media": 192.4217963810842
+      }
+    ],
+    "atrasos": [
+      {
+        "atraso_dias": 0,
+        "mediciones": 13342560,
+        "eventos": 115251,
+        "eventos_por_usuario_hora": 0.2805687235429886
+      },
+      {
+        "atraso_dias": 1,
+        "mediciones": 1700942,
+        "eventos": 13847,
+        "eventos_por_usuario_hora": 0.03370933974455548
+      },
+      {
+        "atraso_dias": 2,
+        "mediciones": 135181,
+        "eventos": 731,
+        "eventos_por_usuario_hora": 0.001779557113690334
+      },
+      {
+        "atraso_dias": 3,
+        "mediciones": 13662,
+        "eventos": 88,
+        "eventos_por_usuario_hora": 0.0002142284897465792
+      },
+      {
+        "atraso_dias": 4,
+        "mediciones": 2157,
+        "eventos": 12,
+        "eventos_por_usuario_hora": 2.921297587453353e-05
+      },
+      {
+        "atraso_dias": 5,
+        "mediciones": 31,
+        "eventos": 1,
+        "eventos_por_usuario_hora": 2.4344146562111274e-06
+      }
+    ],
+    "validacion_modelo": [
+      {
+        "usuarios": 300,
+        "fechas_tocadas_por_hora": 2.48532881669684,
+        "dias_reescritos_por_hora": 1.9853288166968401,
+        "reescritas_por_usuario": 1762.4856867203714
+      },
+      {
+        "usuarios": 300,
+        "fechas_tocadas_por_hora": 2.48532881669684,
+        "dias_reescritos_por_hora": 1.9853288166968401,
+        "reescritas_por_usuario": 1762.4856867203714
+      },
+      {
+        "usuarios": 299892,
+        "fechas_tocadas_por_hora": 5.517963867894614,
+        "dias_reescritos_por_hora": 5.017963867894614,
+        "reescritas_por_usuario": 4454.722774013279
+      },
+      {
+        "usuarios": 29989200,
+        "fechas_tocadas_por_hora": 6.0,
+        "dias_reescritos_por_hora": 5.5,
+        "reescritas_por_usuario": 4882.652785491839
+      }
+    ],
+    "factor_reescritura": 40,
+    "factor_gold": 33,
+    "usuarios_max_30min": {
+      "reescribir": 105782,
+      "agregar": 3407786
+    },
+    "disco_libre_bytes": 435935100928,
+    "benchmark_reescritura": {
+      "filas": 13779960,
+      "segundos": 43.66892580001149,
+      "filas_s": 315555.27752405516,
+      "memoria_bytes_por_fila": 137.756769564883,
+      "segundos_dedup_lectura": 26.203184699988924,
+      "filas_s_dedup_lectura": 525888.7481721191
+    },
+    "benchmark_gold": {
+      "usuarios": 9900,
+      "filas_horas": 6818790,
+      "segundos": 1.460587299981853,
+      "segundos_por_usuario": 0.00014753407070523767
+    },
+    "benchmark_reescritura_chico": {
+      "filas": 3444990,
+      "segundos": 7.511325500003295,
+      "filas_s": 458639.42389375734,
+      "memoria_bytes_por_fila": 138.30242187414166,
+      "segundos_dedup_lectura": 3.7686551999941003,
+      "filas_s_dedup_lectura": 914116.5262360412
+    },
+    "benchmark_gold_chico": {
+      "usuarios": 2400,
+      "filas_horas": 1653040,
+      "segundos": 0.49383449999731965,
+      "segundos_por_usuario": 0.0002057643749988832
+    },
+    "memoria_particion_foodcom_bytes": 36675072653.752594
+  }
+}

@@ -1,0 +1,23 @@
+# Datos del curso: se obtienen desde Canvas (ver datos/README.md)
+datos/*
+!datos/README.md
+*.zip
+*.parquet
+*.jsonl.gz
+
+# Lakehouse que genera el notebook de la E2 y archivos temporales de DuckDB
+lakehouse/
+*.duckdb
+*.duckdb.wal
+*.tmp
+
+# Python y notebooks
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Sistema
+.DS_Store
+Thumbs.db

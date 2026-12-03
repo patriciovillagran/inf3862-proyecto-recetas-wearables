@@ -1,0 +1,22 @@
+[project]
+name = "inf3862-proyecto-recetas-wearables"
+version = "0.2.0"
+description = "Proyecto INF3862: balance energético diario a partir de recetas de Food.com y relojes inteligentes"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb==1.4.4",
+    "pyarrow>=18",
+    "pandas>=2.2",
+    "pytz>=2024.1",
+    "matplotlib>=3.9",
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+]
+
+[dependency-groups]
+# Solo para regenerar el PDF del informe (herramientas/construir_informe.py)
+informe = ["markdown>=3.7", "pymupdf>=1.24"]
+
+[tool.uv]
+package = false
