@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-18T19:19:54",
+  "generado": "2026-12-18T19:36:35",
   "muestra": "mod3",
   "duckdb": "1.4.4",
   "scikit_learn": "1.10.0",
@@ -7,7 +7,7 @@
     "hilos": 12,
     "memoria_GiB": 31.7
   },
-  "carga_completa_segundos": 26.416739199950825,
+  "carga_completa_segundos": 18.592462199972942,
   "capas": [
     {
       "tabla": "bronze: mediciones crudas (todos los usuarios)",
@@ -92,13 +92,13 @@
   },
   "reconstruccion": {
     "cortes": 52,
-    "segundos": 170.34951949998504,
+    "segundos": 166.12469049997162,
     "filas_variables": 5304
   },
   "fuga_evitada": {
     "filas_comparadas": 4922,
     "proporcion_gasto_ayer_distinto": 0.3441690369768387,
-    "diferencia_media_kcal": 24.866420038535644,
+    "diferencia_media_kcal": 24.86642003853564,
     "horas_ayer_al_corte_media": 18.26472978464039,
     "horas_ayer_final_media": 20.993498577813895
   },
@@ -133,8 +133,8 @@
     }
   ],
   "correlaciones_desarrollo": {
-    "balance": 0.05959961127872458,
-    "gasto": 0.6402311941217641
+    "balance": 0.059599611278724735,
+    "gasto": 0.6402311941217623
   },
   "evaluacion": {
     "balance": {
@@ -149,7 +149,7 @@
         },
         {
           "modelo": "Mediana del entrenamiento",
-          "MAE": 1239.6817676240212,
+          "MAE": 1239.681767624021,
           "RMSE": 1907.9472312241637
         },
         {
@@ -170,18 +170,18 @@
         {
           "modelo": "Ridge ampliado",
           "MAE": 1338.0092179251421,
-          "RMSE": 1861.6771269140925
+          "RMSE": 1861.677126914093
         }
       ],
-      "dif_mae_ampliado_menos_r1": -16.02614126296959,
+      "dif_mae_ampliado_menos_r1": -16.026141262969535,
       "ic95_dif": [
-        -42.00761312521037,
-        10.56555688454003
+        -42.00761312521028,
+        10.565556884540154
       ],
       "mae_por_zona": [
         {
           "zona_horaria": "America/Chicago",
-          "error_modelo": 1204.3922635768145,
+          "error_modelo": 1204.3922635768147,
           "error_r1": 1203.102805093601
         },
         {
@@ -209,11 +209,11 @@
         {
           "modelo": "Media del entrenamiento",
           "MAE": 252.46391851705312,
-          "RMSE": 321.4134860084289
+          "RMSE": 321.41348600842895
         },
         {
           "modelo": "Mediana del entrenamiento",
-          "MAE": 251.8214505119454,
+          "MAE": 251.82145051194533,
           "RMSE": 326.7646217835394
         },
         {
@@ -228,24 +228,24 @@
         },
         {
           "modelo": "Ridge basico",
-          "MAE": 145.79095838412022,
+          "MAE": 145.79095838412016,
           "RMSE": 200.96025287762163
         },
         {
           "modelo": "Ridge ampliado",
           "MAE": 145.41168668297948,
-          "RMSE": 200.33841333146768
+          "RMSE": 200.3384133314677
         }
       ],
-      "dif_mae_ampliado_menos_r1": 2.8440285251288824,
+      "dif_mae_ampliado_menos_r1": 2.8440285251289086,
       "ic95_dif": [
-        1.2427760897519096,
-        4.544031834048209
+        1.2427760897519973,
+        4.544031834048333
       ],
       "mae_por_zona": [
         {
           "zona_horaria": "America/Chicago",
-          "error_modelo": 135.00908251436536,
+          "error_modelo": 135.00908251436547,
           "error_r1": 132.01850408276
         },
         {
@@ -255,12 +255,12 @@
         },
         {
           "zona_horaria": "America/Los_Angeles",
-          "error_modelo": 146.41168873586227,
+          "error_modelo": 146.4116887358625,
           "error_r1": 143.70136947480677
         },
         {
           "zona_horaria": "America/New_York",
-          "error_modelo": 152.68754696858414,
+          "error_modelo": 152.68754696858403,
           "error_r1": 150.73762870725395
         }
       ]

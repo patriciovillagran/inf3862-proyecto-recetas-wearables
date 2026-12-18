@@ -72,8 +72,8 @@
     "huella": "65d3ec16489732a5773116c55dc4392fcc57877d6ac6ebfd239ca5f81bc968c3"
   },
   "codigo": {
-    "commit": "82d9fd1ffd123b3c1c26418413307cd2d4d8b648",
-    "cambios_sin_confirmar": true,
+    "commit": "aa3649f4517269766b6b167afaf3730022dbdc54",
+    "cambios_sin_confirmar": false,
     "uv_lock_sha256": "f81613c87d2d007f3d609081281ff7b790002db8445e515132ecf675bee96bf0"
   },
   "entorno": {
