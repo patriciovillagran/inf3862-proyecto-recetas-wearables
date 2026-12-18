@@ -1,0 +1,271 @@
+{
+  "generado": "2026-12-18T19:19:54",
+  "muestra": "mod3",
+  "duckdb": "1.4.4",
+  "scikit_learn": "1.10.0",
+  "equipo": {
+    "hilos": 12,
+    "memoria_GiB": 31.7
+  },
+  "carga_completa_segundos": 26.416739199950825,
+  "capas": [
+    {
+      "tabla": "bronze: mediciones crudas (todos los usuarios)",
+      "filas": 15540132,
+      "bytes": 115499872,
+      "MB": 115.5
+    },
+    {
+      "tabla": "silver: mediciones",
+      "filas": 4991935,
+      "bytes": 23367595,
+      "MB": 23.37
+    },
+    {
+      "tabla": "silver: horas por usuario",
+      "filas": 117598,
+      "bytes": 1134529,
+      "MB": 1.13
+    },
+    {
+      "tabla": "silver: sesiones",
+      "filas": 1697,
+      "bytes": 50157,
+      "MB": 0.05
+    },
+    {
+      "tabla": "silver: comidas",
+      "filas": 7249,
+      "bytes": 218163,
+      "MB": 0.22
+    },
+    {
+      "tabla": "silver: recetas",
+      "filas": 522517,
+      "bytes": 9331885,
+      "MB": 9.33
+    },
+    {
+      "tabla": "gold: fact_balance_diario",
+      "filas": 5947,
+      "bytes": 217391,
+      "MB": 0.22
+    },
+    {
+      "tabla": "gold: fact_comida",
+      "filas": 7249,
+      "bytes": 128413,
+      "MB": 0.13
+    },
+    {
+      "tabla": "gold: dim_usuario",
+      "filas": 209,
+      "bytes": 4031,
+      "MB": 0.0
+    },
+    {
+      "tabla": "gold: dim_receta",
+      "filas": 522518,
+      "bytes": 9332014,
+      "MB": 9.33
+    }
+  ],
+  "muestra_info": {
+    "usuarios": 102,
+    "relojes": 107,
+    "fitband": 45,
+    "zonas": 4,
+    "vinculos_solapados": 2
+  },
+  "resumen_gold": {
+    "dias_usuario": 5947.0,
+    "dias_completos": 3656.0,
+    "dias_sin_mediciones": 352.0,
+    "balance_mediano": -540.6380000000004,
+    "balance_p10": -1617.9360000000001,
+    "balance_p90": 2335.884,
+    "balance_medio": 6.486743161925509,
+    "tasa_reposo_mediana": 64.61,
+    "dias_con_tasa_respaldo": 2.0,
+    "dias_con_horas_imputadas": 3798.0,
+    "proporcion_gasto_imputado": 0.10222124125287067
+  },
+  "reconstruccion": {
+    "cortes": 52,
+    "segundos": 170.34951949998504,
+    "filas_variables": 5304
+  },
+  "fuga_evitada": {
+    "filas_comparadas": 4922,
+    "proporcion_gasto_ayer_distinto": 0.3441690369768387,
+    "diferencia_media_kcal": 24.866420038535644,
+    "horas_ayer_al_corte_media": 18.26472978464039,
+    "horas_ayer_final_media": 20.993498577813895
+  },
+  "particiones": [
+    {
+      "particion": "entrenamiento",
+      "filas": 3060,
+      "usuarios": 102,
+      "con_etiqueta_balance": 1825,
+      "con_etiqueta_gasto": 2769
+    },
+    {
+      "particion": "brecha",
+      "filas": 510,
+      "usuarios": 102,
+      "con_etiqueta_balance": 306,
+      "con_etiqueta_gasto": 486
+    },
+    {
+      "particion": "prueba",
+      "filas": 1224,
+      "usuarios": 102,
+      "con_etiqueta_balance": 766,
+      "con_etiqueta_gasto": 1172
+    },
+    {
+      "particion": "seguimiento",
+      "filas": 510,
+      "usuarios": 102,
+      "con_etiqueta_balance": 306,
+      "con_etiqueta_gasto": 489
+    }
+  ],
+  "correlaciones_desarrollo": {
+    "balance": 0.05959961127872458,
+    "gasto": 0.6402311941217641
+  },
+  "evaluacion": {
+    "balance": {
+      "filas_entrenamiento": 1825,
+      "filas_prueba": 766,
+      "usuarios_prueba": 102,
+      "metricas": [
+        {
+          "modelo": "Media del entrenamiento",
+          "MAE": 1337.508455173647,
+          "RMSE": 1851.2151254538421
+        },
+        {
+          "modelo": "Mediana del entrenamiento",
+          "MAE": 1239.6817676240212,
+          "RMSE": 1907.9472312241637
+        },
+        {
+          "modelo": "Promedio histórico del usuario",
+          "MAE": 1354.035359188112,
+          "RMSE": 1890.2542633260402
+        },
+        {
+          "modelo": "Día anterior",
+          "MAE": 1601.3026333780692,
+          "RMSE": 2339.7110853716677
+        },
+        {
+          "modelo": "Ridge basico",
+          "MAE": 1331.600989349601,
+          "RMSE": 1856.29093265191
+        },
+        {
+          "modelo": "Ridge ampliado",
+          "MAE": 1338.0092179251421,
+          "RMSE": 1861.6771269140925
+        }
+      ],
+      "dif_mae_ampliado_menos_r1": -16.02614126296959,
+      "ic95_dif": [
+        -42.00761312521037,
+        10.56555688454003
+      ],
+      "mae_por_zona": [
+        {
+          "zona_horaria": "America/Chicago",
+          "error_modelo": 1204.3922635768145,
+          "error_r1": 1203.102805093601
+        },
+        {
+          "zona_horaria": "America/Denver",
+          "error_modelo": 1318.230677102777,
+          "error_r1": 1297.3581986928207
+        },
+        {
+          "zona_horaria": "America/Los_Angeles",
+          "error_modelo": 1337.6061156330275,
+          "error_r1": 1357.6246188032244
+        },
+        {
+          "zona_horaria": "America/New_York",
+          "error_modelo": 1409.5849832573715,
+          "error_r1": 1440.5679237053541
+        }
+      ]
+    },
+    "gasto": {
+      "filas_entrenamiento": 2769,
+      "filas_prueba": 1172,
+      "usuarios_prueba": 102,
+      "metricas": [
+        {
+          "modelo": "Media del entrenamiento",
+          "MAE": 252.46391851705312,
+          "RMSE": 321.4134860084289
+        },
+        {
+          "modelo": "Mediana del entrenamiento",
+          "MAE": 251.8214505119454,
+          "RMSE": 326.7646217835394
+        },
+        {
+          "modelo": "Promedio histórico del usuario",
+          "MAE": 142.56765815785056,
+          "RMSE": 200.4616598265274
+        },
+        {
+          "modelo": "Día anterior",
+          "MAE": 195.7937787342196,
+          "RMSE": 270.60872089520075
+        },
+        {
+          "modelo": "Ridge basico",
+          "MAE": 145.79095838412022,
+          "RMSE": 200.96025287762163
+        },
+        {
+          "modelo": "Ridge ampliado",
+          "MAE": 145.41168668297948,
+          "RMSE": 200.33841333146768
+        }
+      ],
+      "dif_mae_ampliado_menos_r1": 2.8440285251288824,
+      "ic95_dif": [
+        1.2427760897519096,
+        4.544031834048209
+      ],
+      "mae_por_zona": [
+        {
+          "zona_horaria": "America/Chicago",
+          "error_modelo": 135.00908251436536,
+          "error_r1": 132.01850408276
+        },
+        {
+          "zona_horaria": "America/Denver",
+          "error_modelo": 134.73328898305473,
+          "error_r1": 128.07014100691723
+        },
+        {
+          "zona_horaria": "America/Los_Angeles",
+          "error_modelo": 146.41168873586227,
+          "error_r1": 143.70136947480677
+        },
+        {
+          "zona_horaria": "America/New_York",
+          "error_modelo": 152.68754696858414,
+          "error_r1": 150.73762870725395
+        }
+      ]
+    }
+  },
+  "huella_tabla": "f2695874887dd05995945978b92836ae4a24ded27e4ab0fb95fc75875c17d4bf",
+  "version_modelo": "ridge_ampliado_f2695874"
+}

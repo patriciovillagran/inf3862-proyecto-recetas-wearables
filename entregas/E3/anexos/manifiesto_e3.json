@@ -1,0 +1,129 @@
+{
+  "dataset_id": "balance_d1_mod3",
+  "muestra": "mod3",
+  "huella_contenido_tabla": "f2695874887dd05995945978b92836ae4a24ded27e4ab0fb95fc75875c17d4bf",
+  "filas_tabla": 5304,
+  "corte_etiquetas": "2008-02-14T14:00:00",
+  "cortes_variables": {
+    "primero": "2007-12-24T10:00:00",
+    "ultimo": "2008-02-13T10:00:00",
+    "hora_utc": 10,
+    "cantidad": 52
+  },
+  "particiones": {
+    "entrenamiento": {
+      "desde": "2007-12-24",
+      "hasta": "2008-01-22",
+      "filas": 3060,
+      "usuarios": 102,
+      "con_etiqueta_balance": 1825,
+      "con_etiqueta_gasto": 2769
+    },
+    "brecha": {
+      "desde": "2008-01-23",
+      "hasta": "2008-01-27",
+      "filas": 510,
+      "usuarios": 102,
+      "con_etiqueta_balance": 306,
+      "con_etiqueta_gasto": 486
+    },
+    "prueba": {
+      "desde": "2008-01-28",
+      "hasta": "2008-02-08",
+      "filas": 1224,
+      "usuarios": 102,
+      "con_etiqueta_balance": 766,
+      "con_etiqueta_gasto": 1172
+    },
+    "seguimiento": {
+      "desde": "2008-02-09",
+      "hasta": "2008-02-13",
+      "filas": 510,
+      "usuarios": 102,
+      "con_etiqueta_balance": 306,
+      "con_etiqueta_gasto": 489
+    }
+  },
+  "variables": {
+    "numericas": [
+      "balance_media_hist",
+      "gasto_media_hist",
+      "dias_completos_hist",
+      "fin_de_semana",
+      "gasto_media_7d",
+      "consumo_media_7d",
+      "pasos_media_7d",
+      "gasto_ayer",
+      "horas_ayer"
+    ],
+    "categoricas": [
+      "modelo_reloj"
+    ],
+    "basico": [
+      "balance_media_hist",
+      "gasto_media_hist",
+      "dias_completos_hist",
+      "fin_de_semana"
+    ]
+  },
+  "fuentes": {
+    "archivos": 1454,
+    "bytes": 296030892,
+    "huella": "65d3ec16489732a5773116c55dc4392fcc57877d6ac6ebfd239ca5f81bc968c3"
+  },
+  "codigo": {
+    "commit": "82d9fd1ffd123b3c1c26418413307cd2d4d8b648",
+    "cambios_sin_confirmar": true,
+    "uv_lock_sha256": "f81613c87d2d007f3d609081281ff7b790002db8445e515132ecf675bee96bf0"
+  },
+  "entorno": {
+    "python": "3.12.13",
+    "duckdb": "1.4.4",
+    "scikit_learn": "1.10.0",
+    "pandas": "3.1.1"
+  },
+  "parametros": {
+    "MIN_HORAS_DIA_COMPLETO": 15,
+    "DIAS_TASA_REPOSO": 28,
+    "VENTANA_DIAS": 7,
+    "ATRASO_MAXIMO_H": 107.7,
+    "ALPHA_RIDGE": 1.0,
+    "SEMILLA": 7
+  },
+  "modelo": {
+    "version": "ridge_ampliado_f2695874",
+    "tipo": "Ridge",
+    "metricas_prueba_balance": [
+      {
+        "modelo": "Media del entrenamiento",
+        "MAE": 1337.51,
+        "RMSE": 1851.22
+      },
+      {
+        "modelo": "Mediana del entrenamiento",
+        "MAE": 1239.68,
+        "RMSE": 1907.95
+      },
+      {
+        "modelo": "Promedio histórico del usuario",
+        "MAE": 1354.04,
+        "RMSE": 1890.25
+      },
+      {
+        "modelo": "Día anterior",
+        "MAE": 1601.3,
+        "RMSE": 2339.71
+      },
+      {
+        "modelo": "Ridge basico",
+        "MAE": 1331.6,
+        "RMSE": 1856.29
+      },
+      {
+        "modelo": "Ridge ampliado",
+        "MAE": 1338.01,
+        "RMSE": 1861.68
+      }
+    ]
+  }
+}

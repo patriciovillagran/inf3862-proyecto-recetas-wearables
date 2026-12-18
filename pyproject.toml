@@ -12,6 +12,7 @@ dependencies = [
     "matplotlib>=3.9",
     "ipykernel>=6.29",
     "nbconvert>=7.16",
+    "scikit-learn>=1.5",
 ]
 
 [dependency-groups]
